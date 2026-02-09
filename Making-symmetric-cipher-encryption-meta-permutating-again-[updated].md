@@ -43,46 +43,8 @@ Most blockcipher algorithms break, when you fill a > 2x BLOCKSIZE (byte)0 inside
 other file. You can generate such a NULL block with linux dd:
 `sudo nice -n -17 dd if=/dev/zero of=/mnt/h/zeros.txt bs=4k count=64`
 
-That’s why we have added a gzip, bzip2, zip before to compress illegal character blocks inside the
+That's why we have added a gzip, bzip2, zip before to compress illegal character blocks inside the
 file to encrypt.
-
-### Code Examples
-CSharp Code Example
-
-`/* CSharp constructing a CipherPipe */`
-`/* 1 with parameter key */`
-
-`string hash = KeyHash.Hex.Hash(key);`
-```
-`CipherPipe cPipe = new CipherPipe(key, hash,`
-    ``EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
-
-`/* 2. with an array of ciphers, e.g. BlowFish;TwoFish;ThreeFish */`
-
-`string algos = "BlowFish;TwoFish;ThreeFish";`
-
-`CipherEnum[] pipeAlgos = CipherEnumExtensions.ParsePipeText(algos);`
-
-`cPipe = new CipherPipe(pipeAlgos, 8,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
-
-`/* calling CipherPipe encrypt or decrypt */`
-
-`string s = "Text to encrypt", key = "myKey", hashIv = KeyHash.Hex.Hash(key);`
-
-`string encryptext = cPipe.EncrpytTextGoRounds(s, key, hashIv, /* encrypt text */`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
-
-`byte[] fbytes = System.Text.Encoding.Utf8.GetBytes(s); /* encrypt bytes */`
-
-`byte[] cbytes = cPipe.EncryptEncodeBytes(fileBytes, key, hashIv,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex,CipherMode2.ECB);`
-
-`string dcrypt = cPipe.DecryptTextRoundsGo(encryptext, key, hashIv, /* decrypt text */`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
-
-`byte[] outBytes = cPipe.DecodeDecrpytBytes(cbytes, key, hashIv, /* decrypt bytes */`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 ## Software
 Source code of PermAgainCrypt is hoted at Github. [Github releases](https://github.com/heinrichelsigan/PermAgainCrypt/releases) contain compiled and linked .exe files for windows, but most users prefer download from a seperate download site [https://cqrxs.eu/](https://cqrxs.eu/).
