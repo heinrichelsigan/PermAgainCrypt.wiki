@@ -53,24 +53,25 @@ CSharp Code Example
 /* 1 with parameter key */`
 
 `string hash = KeyHash.Hex.Hash(key);`
-
-`CipherPipe cPipe = new CipherPipe(key, hash,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`    
+`
+CipherPipe cPipe = new CipherPipe(key, hash,
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 `/* 2. with an array of ciphers, e.g. BlowFish;TwoFish;ThreeFish */`
 
-`string algos = "BlowFish;TwoFish;ThreeFish";`
-`CipherEnum[] pipeAlgos = CipherEnumExtensions.ParsePipeText(algos);`
+`string algos = "BlowFish;TwoFish;ThreeFish";
 
-`cPipe = new CipherPipe(pipeAlgos, 8,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
+CipherEnum[] pipeAlgos = CipherEnumExtensions.ParsePipeText(algos);
+
+cPipe = new CipherPipe(pipeAlgos, 8,`
+    EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 `/* calling CipherPipe encrypt or decrypt */`
 
 `string s = "Text to encrypt", key = "myKey", hashIv = KeyHash.Hex.Hash(key);`
 
-`string encryptext = cPipe.EncrpytTextGoRounds(s, key, hashIv, /* encrypt text */`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
+`string encryptext = cPipe.EncrpytTextGoRounds(s, key, hashIv, /* encrypt text */
+    EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 `byte[] fbytes = System.Text.Encoding.Utf8.GetBytes(s); /* encrypt bytes */`
 
