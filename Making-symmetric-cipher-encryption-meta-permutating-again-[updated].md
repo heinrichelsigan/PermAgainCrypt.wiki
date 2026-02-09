@@ -49,29 +49,29 @@ file to encrypt.
 ### Code Examples
 CSharp Code Example
 
-`/* CSharp constructing a CipherPipe */
-/* 1 with parameter key */`
+`/* CSharp constructing a CipherPipe */`
+`/* 1 with parameter key */`
 
 `string hash = KeyHash.Hex.Hash(key);`
-`
-CipherPipe cPipe = new CipherPipe(key, hash,
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
+```
+`CipherPipe cPipe = new CipherPipe(key, hash,`
+    ``EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 `/* 2. with an array of ciphers, e.g. BlowFish;TwoFish;ThreeFish */`
 
-`string algos = "BlowFish;TwoFish;ThreeFish";
+`string algos = "BlowFish;TwoFish;ThreeFish";`
 
-CipherEnum[] pipeAlgos = CipherEnumExtensions.ParsePipeText(algos);
+`CipherEnum[] pipeAlgos = CipherEnumExtensions.ParsePipeText(algos);`
 
-cPipe = new CipherPipe(pipeAlgos, 8,`
-    EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
+`cPipe = new CipherPipe(pipeAlgos, 8,`
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 `/* calling CipherPipe encrypt or decrypt */`
 
 `string s = "Text to encrypt", key = "myKey", hashIv = KeyHash.Hex.Hash(key);`
 
-`string encryptext = cPipe.EncrpytTextGoRounds(s, key, hashIv, /* encrypt text */
-    EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
+`string encryptext = cPipe.EncrpytTextGoRounds(s, key, hashIv, /* encrypt text */`
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 `byte[] fbytes = System.Text.Encoding.Utf8.GetBytes(s); /* encrypt bytes */`
 
@@ -91,7 +91,7 @@ Source code of PermAgainCrypt is hoted at Github. [Github releases](https://gith
 [github.com/heinrichelsigan/PermAgainCrypt](https://github.com/heinrichelsigan/PermAgainCrypt/)
 
 ### Download
-Go to [https://cqrxs.eu/](https://cqrxs.eu/) or [https://io.cqrxs.eu/](https://io.cqrxs.eu/) and choose latest version. You can directly go to
-the download area [https://cqrxs.eu/download/](https://cqrxs.eu/download/) or [https://io.cqrxs.eu/download/](https://io.cqrxs.eu/download/)
+Go to [cqrxs.eu](https://cqrxs.eu/) or [io.cqrxs.eu](https://io.cqrxs.eu/) and choose latest version. You can directly go to
+the download area [cqrxs.eu/download](https://cqrxs.eu/download/) or [io.cqrxs.eu/download](https://io.cqrxs.eu/download/)
 
 
