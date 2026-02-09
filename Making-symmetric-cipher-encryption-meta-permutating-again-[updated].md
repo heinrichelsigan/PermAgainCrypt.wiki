@@ -50,53 +50,38 @@ file to encrypt.
 CSharp Code Example
 
 `/* CSharp constructing a CipherPipe */
-// 1 with parameter key`
+/* 1 with parameter key */`
 
 `string hash = KeyHash.Hex.Hash(key);`
 
 `CipherPipe cPipe = new CipherPipe(key, hash,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex,`
-    `CipherMode2.ECB);`
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`    
 
-`// 2. with an array of ciphers, e.g. BlowFish;TwoFish;ThreeFish`
+`/* 2. with an array of ciphers, e.g. BlowFish;TwoFish;ThreeFish */`
 
 `string algos = "BlowFish;TwoFish;ThreeFish";`
-
 `CipherEnum[] pipeAlgos = CipherEnumExtensions.ParsePipeText(algos);`
 
 `cPipe = new CipherPipe(pipeAlgos, 8,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex,
-    `CipherMode2.ECB);`
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 `/* calling CipherPipe encrypt or decrypt */`
 
 `string s = "Text to encrypt", key = "myKey", hashIv = KeyHash.Hex.Hash(key);`
 
-`// encrypt text`
+`string encryptext = cPipe.EncrpytTextGoRounds(s, key, hashIv, /* encrypt text */`
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
-`string encryptext = cPipe.EncrpytTextGoRounds(s, key, hashIv,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex,`
-    `CipherMode2.ECB);`
-
-`// encrypt bytes`
-
-`byte[] fbytes = System.Text.Encoding.Utf8.GetBytes(s);`
+`byte[] fbytes = System.Text.Encoding.Utf8.GetBytes(s); /* encrypt bytes */`
 
 `byte[] cbytes = cPipe.EncryptEncodeBytes(fileBytes, key, hashIv,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex,`
-    `CipherMode2.ECB);`
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex,CipherMode2.ECB);`
 
-`// decrypt text`
+`string dcrypt = cPipe.DecryptTextRoundsGo(encryptext, key, hashIv, /* decrypt text */`
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
-`string dcrypt = cPipe.DecryptTextRoundsGo(encryptext, key, hashIv,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex,`
-    `CipherMode2.ECB);`
-
-`// decypt bytes`
-
-`byte[] outBytes = cPipe.DecodeDecrpytBytes(cbytes, key, hashIv,`
-    `EncodingType.Base64, ZipType.None, KeyHash.Hex,`
-    `CipherMode2.ECB);`
+`byte[] outBytes = cPipe.DecodeDecrpytBytes(cbytes, key, hashIv, /* decrypt bytes */`
+    `EncodingType.Base64, ZipType.None, KeyHash.Hex, CipherMode2.ECB);`
 
 ## Software
 Source code of PermAgainCrypt is hoted at Github. [Github releases](https://github.com/heinrichelsigan/PermAgainCrypt/releases) contain compiled and linked .exe files for windows, but most users prefer download from a seperate download site [https://cqrxs.eu/](https://cqrxs.eu/).
